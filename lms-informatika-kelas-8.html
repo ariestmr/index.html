@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS Informatika Kelas VIII — SMP Negeri 2 Pule</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+      --danger: #991b1b;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .topbar h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      line-height: 1.25;
+    }
+
+    .topbar-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .announcement-banner {
+      background: var(--warn-bg);
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .announcement-banner h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--warn);
+    }
+
+    .announcement-banner ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.94rem;
+    }
+
+    .lms-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+      margin-bottom: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lms-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      padding: 0 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .content-area {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .module-panel {
+      display: none;
+    }
+
+    .module-panel.active {
+      display: block;
+    }
+
+    .module-panel h2 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .topic-accordion {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .topic-header {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-header:hover {
+      background: var(--primary-light);
+    }
+
+    .topic-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.94rem;
+    }
+
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .choice {
+      display: block;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .choice:hover {
+      background: var(--primary-light);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.94rem;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fcd34d;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .upload-drop {
+      border: 2px dashed #93c5fd;
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 16px 16px 32px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="course-tag">LMS Pembelajaran Daring • Informatika Kelas VIII</div>
+      <h1>Dampak Sosial Informatika &amp; Kehidupan Digital</h1>
+      <div class="topbar-meta">
+        <div class="meta-card"><strong>Guru Pengampu:</strong><br/>Aris Triwidianto, S.Kom</div>
+        <div class="meta-card"><strong>Satuan Pendidikan:</strong><br/>SMP Negeri 2 Pule</div>
+        <div class="meta-card"><strong>Jenjang / Kelas:</strong><br/>SMP / Kelas VIII</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PENGUMUMAN & PETUNJUK PENGGUNAAN LMS -->
+    <section class="announcement-banner" aria-label="Pengumuman dan Petunjuk Penggunaan LMS">
+      <h2>📢 Pengumuman &amp; Petunjuk Penggunaan LMS</h2>
+      <p style="margin:0;">Selamat datang di kelas <strong>Informatika Kelas VIII — SMP Negeri 2 Pule</strong>. LMS ini dirancang responsif sehingga dapat diakses melalui HP, tablet, maupun laptop.</p>
+      <ol>
+        <li>Pilih menu navigasi di sisi kiri (atau bagian atas pada layar HP) untuk membuka <strong>Deskripsi Course</strong>, <strong>Materi Pembelajaran</strong>, <strong>Kuis Pilihan Ganda</strong>, dan <strong>Tugas Upload File</strong>.</li>
+        <li>Pelajari seluruh topik materi sebelum mengerjakan kuis evaluasi dan mengunggah file tugas praktik.</li>
+        <li>Pastikan penamaan file tugas mengikuti aturan sebelum diunggah dan simpan bukti pengumpulan bila diperlukan.</li>
+      </ol>
+    </section>
+
+    <div class="lms-layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">Indeks Kursus</p>
+        <button class="nav-item active" onclick="switchPanel('deskripsi', this)">1. Deskripsi Course</button>
+        <button class="nav-item" onclick="switchPanel('materi', this)">2. Materi Pembelajaran</button>
+        <button class="nav-item" onclick="switchPanel('kuis', this)">3. Soal Pilihan Ganda</button>
+        <button class="nav-item" onclick="switchPanel('tugas', this)">4. Tugas Upload File</button>
+      </aside>
+
+      <div class="content-area">
+        <!-- 1. DESKRIPSI COURSE -->
+        <section id="deskripsi" class="module-panel active">
+          <h2>Deskripsi Course</h2>
+          <p>Kursus ini membahas pemanfaatan teknologi digital dalam kehidupan sehari-hari bagi peserta didik <strong>Kelas VIII SMP Negeri 2 Pule</strong> di bawah bimbingan <strong>Aris Triwidianto, S.Kom</strong>.</p>
+
+          <div class="card" style="margin:14px 0;">
+            <h3>Tujuan Pembelajaran (TP)</h3>
+            <p style="margin:0;">Memahami dampak sosial penggunaan teknologi digital, literasi informasi, keseimbangan hidup di dunia digital, serta etika dan peran sebagai warga digital.</p>
+          </div>
+
+          <div class="info-grid">
+            <div class="card">
+              <h3>Kompetensi yang Dikembangkan</h3>
+              <ul style="margin:0; padding-left:18px;">
+                <li>Menganalisis dampak positif dan tantangan sosial teknologi digital.</li>
+                <li>Menyaring informasi secara kritis melalui literasi informasi dan cek fakta.</li>
+                <li>Menjaga keseimbangan waktu layar, kesehatan, dan relasi nyata.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Aktivitas &amp; Penilaian</h3>
+              <ul style="margin:0; padding-left:18px;">
+                <li>Membaca dan menelaah 4 topik materi pembelajaran.</li>
+                <li>Mengerjakan kuis pilihan ganda dengan nilai otomatis.</li>
+                <li>Menyelesaikan tugas praktik dan mengunggah file sesuai format.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MATERI PEMBELAJARAN -->
+        <section id="materi" class="module-panel">
+          <h2>Materi Pembelajaran</h2>
+          <p>Klik setiap topik di bawah ini untuk membuka ringkasan materi pembelajaran:</p>
+
+          <div class="topic-accordion">
+            <button class="topic-header" onclick="toggleTopic('t1')">
+              <span>Topik 1: Dampak Sosial Penggunaan Teknologi Digital</span>
+              <span>▼</span>
+            </button>
+            <div id="t1" class="topic-body">
+              <p>Teknologi digital mempercepat akses informasi, memperluas sarana belajar, dan memudahkan komunikasi lintas jarak. Namun, penggunaannya juga membawa tantangan seperti kesenjangan digital, penyebaran kabar bohong, ketergantungan gawai, serta risiko keamanan dan privasi data.</p>
+            </div>
+          </div>
+
+          <div class="topic-accordion">
+            <button class="topic-header" onclick="toggleTopic('t2')">
+              <span>Topik 2: Literasi Informasi</span>
+              <span>▼</span>
+            </button>
+            <div id="t2" class="topic-body">
+              <p>Literasi informasi melatih kita mencari, menilai, dan menggunakan informasi secara kritis. Sebelum mempercayai atau membagikan informasi di media sosial maupun pesan berantai, periksa sumber resminya, waktu kejadian, serta bedakan fakta dari opini atau ajakan sensasional.</p>
+            </div>
+          </div>
+
+          <div class="topic-accordion">
+            <button class="topic-header" onclick="toggleTopic('t3')">
+              <span>Topik 3: Keseimbangan Hidup di Dunia Digital</span>
+              <span>▼</span>
+            </button>
+            <div id="t3" class="topic-body">
+              <p>Keseimbangan hidup digital (<em>digital wellbeing</em>) berarti mengatur durasi menatap layar agar tidak mengganggu waktu belajar, tidur, kesehatan mata/fisik, serta interaksi langsung bersama keluarga dan teman di lingkungan nyata.</p>
+            </div>
+          </div>
+
+          <div class="topic-accordion">
+            <button class="topic-header" onclick="toggleTopic('t4')">
+              <span>Topik 4: Etika dan Peran sebagai Warga Digital</span>
+              <span>▼</span>
+            </button>
+            <div id="t4" class="topic-body">
+              <p>Sebagai warga digital (<em>digital citizen</em>), setiap individu perlu menjaga sopan santun, menolak perundungan siber (<em>cyberbullying</em>), melindungi data pribadi dan kata sandi, menghargai hak cipta dengan mencantumkan sumber, serta berperan aktif menyebarkan konten positif.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SOAL PILIHAN GANDA -->
+        <section id="kuis" class="module-panel">
+          <h2>Soal Pilihan Ganda</h2>
+          <p>Pilih jawaban yang paling tepat untuk setiap soal, lalu klik <strong>Kirim &amp; Hitung Nilai</strong>.</p>
+
+          <div class="q-block">
+            <p class="q-title">1. Salah satu dampak sosial positif teknologi digital dalam kegiatan belajar siswa adalah...</p>
+            <label class="choice"><input type="radio" name="kq1" value="a" /> A. Mempermudah akses materi pembelajaran dan diskusi daring</label>
+            <label class="choice"><input type="radio" name="kq1" value="b" /> B. Menghilangkan kebiasaan membaca dan mengecek sumber</label>
+            <label class="choice"><input type="radio" name="kq1" value="c" /> C. Mengurangi jam tidur akibat bermain gawai hingga larut malam</label>
+            <label class="choice"><input type="radio" name="kq1" value="d" /> D. Menyebarkan data pribadi teman tanpa izin</label>
+          </div>
+
+          <div class="q-block">
+            <p class="q-title">2. Sikap yang menunjukkan literasi informasi saat menerima kabar viral yang meragukan adalah...</p>
+            <label class="choice"><input type="radio" name="kq2" value="a" /> A. Langsung meneruskannya ke grup kelas agar segera ramai</label>
+            <label class="choice"><input type="radio" name="kq2" value="b" /> B. Memeriksa sumber resmi dan memverifikasi fakta sebelum menyebarkan</label>
+            <label class="choice"><input type="radio" name="kq2" value="c" /> C. Mengubah judul berita agar lebih memancing emosi</label>
+            <label class="choice"><input type="radio" name="kq2" value="d" /> D. Menganggap semua pesan berantai pasti benar</label>
+          </div>
+
+          <div class="q-block">
+            <p class="q-title">3. Cara menjaga keseimbangan hidup di dunia digital adalah...</p>
+            <label class="choice"><input type="radio" name="kq3" value="a" /> A. Menggunakan ponsel sepanjang hari tanpa istirahat</label>
+            <label class="choice"><input type="radio" name="kq3" value="b" /> B. Menunda seluruh tugas sekolah demi bermain gim</label>
+            <label class="choice"><input type="radio" name="kq3" value="c" /> C. Mengatur waktu layar, menjaga kesehatan &amp; tidur, serta berinteraksi di dunia nyata</label>
+            <label class="choice"><input type="radio" name="kq3" value="d" /> D. Menatap layar gelap menjelang tidur tanpa jeda</label>
+          </div>
+
+          <div class="q-block">
+            <p class="q-title">4. Sebagai warga digital yang beretika, saat menggunakan gambar atau kutipan milik orang lain kita harus...</p>
+            <label class="choice"><input type="radio" name="kq4" value="a" /> A. Mengakuinya sebagai karya sendiri</label>
+            <label class="choice"><input type="radio" name="kq4" value="b" /> B. Menghargai hak cipta dan mencantumkan sumbernya</label>
+            <label class="choice"><input type="radio" name="kq4" value="c" /> C. Menggunakannya untuk mengejek orang lain</label>
+            <label class="choice"><input type="radio" name="kq4" value="d" /> D. Membagikannya tanpa memeriksa konteks</label>
+          </div>
+
+          <button class="btn btn-primary" onclick="submitQuiz()">Kirim &amp; Hitung Nilai</button>
+          <button class="btn" onclick="resetQuiz()">Reset Jawaban</button>
+          <div id="quizOut" class="result-box"></div>
+        </section>
+
+        <!-- 4. TUGAS UPLOAD FILE -->
+        <section id="tugas" class="module-panel">
+          <h2>Instruksi Tugas Upload File</h2>
+          <div class="card" style="margin-bottom:16px;">
+            <h3>Ketentuan Tugas Praktik</h3>
+            <p style="margin:0 0 8px;">Pilih salah satu isu keseharian siswa di dunia digital (dampak sosial teknologi, literasi informasi/cek fakta, keseimbangan hidup digital, atau etika warga digital). Susun analisis singkat beserta ajakan bersikap bijak dalam bentuk dokumen (<strong>.pdf</strong> / <strong>.docx</strong>) atau infografis (<strong>.jpg</strong> / <strong>.png</strong>).</p>
+            <ul style="margin:0; padding-left:18px;">
+              <li><strong>Format nama file:</strong> <code>Kelas8_Nama_Topik</code> (contoh: <code>8A_Rina_EtikaDigital.pdf</code>).</li>
+              <li><strong>Pastikan file siap dibuka</strong> dan tidak kosong sebelum diunggah.</li>
+            </ul>
+          </div>
+
+          <form onsubmit="handleUploadSim(event)">
+            <div class="form-group">
+              <label for="namaSiswa">Nama Lengkap / Peserta</label>
+              <input id="namaSiswa" type="text" class="form-control" placeholder="Contoh: Aris Triwidianto / Peserta Didik Kelas VIII" required />
+            </div>
+
+            <div class="form-group">
+              <label for="catatanTugas">Ringkasan Topik &amp; Catatan Pengumpulan</label>
+              <textarea id="catatanTugas" rows="3" class="form-control" placeholder="Tuliskan topik digital yang dianalisis dan pesan utama sebagai warga digital..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="fileTugas">Pilih File Tugas (.pdf, .docx, .jpg, .png)</label>
+              <div class="upload-drop">
+                <input id="fileTugas" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Unggah File Tugas</button>
+          </form>
+
+          <div id="uploadOut" class="result-box"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    LMS Informatika Kelas VIII • SMP Negeri 2 Pule • Pengampu: Aris Triwidianto, S.Kom
+  </footer>
+
+  <script>
+    function switchPanel(panelId, btn) {
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleTopic(id) {
+      const el = document.getElementById(id);
+      const isHidden = window.getComputedStyle(el).display === 'none';
+      el.style.display = isHidden ? 'block' : 'none';
+    }
+
+    function submitQuiz() {
+      const answers = { kq1: 'a', kq2: 'b', kq3: 'c', kq4: 'b' };
+      let correct = 0;
+      let answered = 0;
+
+      for (const k in answers) {
+        const picked = document.querySelector(`input[name="${k}"]:checked`);
+        if (picked) {
+          answered++;
+          if (picked.value === answers[k]) correct++;
+        }
+      }
+
+      const out = document.getElementById('quizOut');
+      if (answered < 4) {
+        out.className = 'result-box show warn';
+        out.innerHTML = `Anda baru menjawab <strong>${answered} dari 4</strong> soal. Silakan lengkapi semua soal terlebih dahulu.`;
+        return;
+      }
+
+      const score = Math.round((correct / 4) * 100);
+      out.className = 'result-box show ' + (score >= 75 ? 'ok' : 'warn');
+      out.innerHTML = `<strong>Nilai Kuis: ${score}</strong> (Benar ${correct} dari 4 soal). Kunci jawaban: 1-A, 2-B, 3-C, 4-B.`;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#kuis input[type="radio"]').forEach(r => r.checked = false);
+      const out = document.getElementById('quizOut');
+      out.className = 'result-box';
+      out.innerHTML = '';
+    }
+
+    function handleUploadSim(e) {
+      e.preventDefault();
+      const nama = document.getElementById('namaSiswa').value.trim();
+      const catatan = document.getElementById('catatanTugas').value.trim();
+      const fileInput = document.getElementById('fileTugas');
+      const out = document.getElementById('uploadOut');
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        out.className = 'result-box show warn';
+        out.innerHTML = 'Silakan pilih file tugas terlebih dahulu.';
+        return;
+      }
+
+      const f = fileInput.files[0];
+      const kb = Math.max(1, Math.round(f.size / 1024));
+      out.className = 'result-box show ok';
+      out.innerHTML = `<strong>File siap/tercatat pada pratinjau LMS!</strong><br/>Nama: ${nama}<br/>File: <code>${f.name}</code> (${kb} KB)<br/>Catatan: ${catatan}`;
+    }
+  </script>
+</body>
+</html>
